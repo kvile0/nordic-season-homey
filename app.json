@@ -8,7 +8,13 @@
   "description": { "en": "Local TCP control for Nordic Season SmartLight" },
   "category": ["lights"],
   "permissions": [],
-  "author": { "name": "Local User" },
+  "author": { "name": "Andreas Rosseland Kvåle" },
+  "brandColor": "#1b3a57",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
   "discovery": {
     "controller": {
       "type": "mac",
@@ -39,6 +45,10 @@
       "class": "light",
       "capabilities": ["onoff", "nordic_mode"],
       "discovery": "controller",
+      "images": {
+        "small": "/drivers/controller/assets/images/small.png",
+        "large": "/drivers/controller/assets/images/large.png"
+      },
       "settings": [
         {
           "type": "text",
