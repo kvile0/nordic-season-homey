@@ -1,0 +1,92 @@
+{
+  "id": "no.local.nordicseason",
+  "version": "1.0.0",
+  "compatibility": ">=5.0.0",
+  "sdk": 3,
+  "platforms": ["local"],
+  "name": { "en": "Nordic Season" },
+  "description": { "en": "Local TCP control for Nordic Season SmartLight" },
+  "category": ["lights"],
+  "permissions": [],
+  "author": { "name": "Local User" },
+  "discovery": {
+    "controller": {
+      "type": "mac",
+      "mac": {
+        "manufacturer": [[180, 230, 45]]
+      }
+    }
+  },
+  "capabilities": {
+    "nordic_mode": {
+      "type": "enum",
+      "title": { "en": "Mode" },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        { "id": "03", "title": { "en": "On (Steady)" } },
+        { "id": "01", "title": { "en": "Combi" } },
+        { "id": "02", "title": { "en": "Fade in/out" } },
+        { "id": "04", "title": { "en": "Flashing" } }
+      ]
+    }
+  },
+  "drivers": [
+    {
+      "id": "controller",
+      "name": { "en": "Nordic Season SmartLight" },
+      "class": "light",
+      "capabilities": ["onoff", "nordic_mode"],
+      "discovery": "controller",
+      "settings": [
+        {
+          "type": "text",
+          "id": "ip",
+          "label": { "en": "IP address" },
+          "hint": { "en": "Leave empty to use the address found by Homey." },
+          "value": ""
+        }
+      ],
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": { "next": "add_devices" }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "actions": [
+      {
+        "id": "set_mode",
+        "title": { "en": "Set Christmas tree mode" },
+        "titleFormatted": { "en": "Set Christmas tree to [[mode]]" },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=controller"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": { "en": "Mode" },
+            "values": [
+              { "id": "03", "label": { "en": "On (Steady)" } },
+              { "id": "00", "label": { "en": "Off" } },
+              { "id": "01", "label": { "en": "Combi" } },
+              { "id": "02", "label": { "en": "Fade in/out" } },
+              { "id": "04", "label": { "en": "Flashing" } }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
