@@ -10,7 +10,7 @@
     "en": "Nordic Season"
   },
   "description": {
-    "en": "Control your Nordic Season SmartLight from Homey. Turn it on or off, pick a mode (steady, combi, fade in/out or flashing), and use it in Flows. The controller is found automatically on your network, or you can enter its IP address. Works on your local network, no cloud needed. Tested with the 2016 Nordic Season SmartLight controller; other Nordic Season models are not tested. Unofficial app, not made by or affiliated with Nordic Season."
+    "en": "Bring your Nordic Season lights into Homey."
   },
   "category": [
     "lights"
