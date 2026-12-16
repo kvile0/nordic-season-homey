@@ -10,6 +10,7 @@
   "permissions": [],
   "author": { "name": "Andreas Rosseland Kvåle" },
   "brandColor": "#1b3a57",
+  "support": "https://github.com/kvile0/nordic-season-homey/issues",
   "images": {
     "small": "/assets/images/small.png",
     "large": "/assets/images/large.png",

@@ -20,5 +20,8 @@ NOTES
 - The light shows as unavailable when the controller does not answer on the network. Check that the controller is powered and on the same network as Homey.
 - The app shows the state it last sent to the light. It cannot read the light's real state, so if the light is changed from another app or remote, Homey will not know.
 
+SUPPORT
+Having an issue with this app? Contact the developer via the developer website: https://github.com/kvile0/nordic-season-homey/issues
+
 UNOFFICIAL
 This is an unofficial app. It is not made by, endorsed by or affiliated with Nordic Season.
