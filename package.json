@@ -1,5 +1,5 @@
 {
-  "name": "no.local.nordicseason",
+  "name": "no.arkvaale.nordicseason",
   "version": "1.0.0",
   "description": "Local TCP control for Nordic Season SmartLight",
   "main": "app.js",
