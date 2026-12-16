@@ -5,7 +5,7 @@
   "sdk": 3,
   "platforms": ["local"],
   "name": { "en": "Nordic Season" },
-  "description": { "en": "Control your Nordic Season SmartLight Christmas lights from Homey. Turn them on or off, pick a mode (steady, combi, fade in/out or flashing), and use them in Flows. The controller is found automatically on your network, or you can enter its IP address. Works on your local network, no cloud needed. Unofficial app, not made by or affiliated with Nordic Season." },
+  "description": { "en": "Control your Nordic Season SmartLight lights from Homey. Turn them on or off, pick a mode (steady, combi, fade in/out or flashing), and use them in Flows. The controller is found automatically on your network, or you can enter its IP address. Works on your local network, no cloud needed. Unofficial app, not made by or affiliated with Nordic Season." },
   "category": ["lights"],
   "permissions": [],
   "author": { "name": "Andreas Rosseland Kvåle" },
@@ -75,8 +75,8 @@
     "actions": [
       {
         "id": "set_mode",
-        "title": { "en": "Set Christmas tree mode" },
-        "titleFormatted": { "en": "Set Christmas tree to [[mode]]" },
+        "title": { "en": "Set light mode" },
+        "titleFormatted": { "en": "Set light to [[mode]]" },
         "args": [
           {
             "type": "device",
