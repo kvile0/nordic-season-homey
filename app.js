@@ -68,6 +68,18 @@ class NordicSeasonApp extends Homey.App {
     await sendPayload(ip, payload);
   }
 
+  // Send a brightness level, 0x00 (lowest) to 0xff (full).
+  async sendBrightness(ip, level) {
+    const payload = Buffer.from(`55aa010301ff01${level.toString(16).padStart(2, '0')}ff`, 'hex');
+    await sendPayload(ip, payload);
+  }
+
+  // Send a speed level, 0x00 (slowest) to 0xff (fastest).
+  async sendSpeed(ip, level) {
+    const payload = Buffer.from(`55aa010401ff01${level.toString(16).padStart(2, '0')}ff`, 'hex');
+    await sendPayload(ip, payload);
+  }
+
   // Used by the lights to check that the controller is reachable.
   async probeController(ip) {
     return probe(ip);

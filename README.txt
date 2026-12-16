@@ -7,6 +7,8 @@ This app has been tested with the 2016 Nordic Season SmartLight controller. Othe
 
 WHAT YOU CAN DO
 - Turn the light on or off from the device tile.
+- Dim the light with the brightness slider on the device tile.
+- Set the speed with the speed slider on the device tile.
 - Pick a mode on the device tile: On (steady), Combi, Fade in/out or Flashing.
 - Use the "Set light to" Flow action to set a mode from any Flow.
 

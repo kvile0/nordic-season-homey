@@ -10,6 +10,11 @@ class ControllerDevice extends Homey.Device {
     this.ip = this.getSetting('ip') || this.getStoreValue('ip') || null;
     this.log(`Device init: id=${this.getData().id} ip=${this.ip}`);
 
+    // Devices paired before a capability was added to the driver do not have it yet.
+    for (const capability of ['dim', 'nordic_speed']) {
+      if (!this.hasCapability(capability)) await this.addCapability(capability);
+    }
+
     this.registerCapabilityListener('onoff', async (on) => {
       // Turning on uses the Mode picked on the device; off sends '00'.
       if (on) {
@@ -22,6 +27,25 @@ class ControllerDevice extends Homey.Device {
     this.registerCapabilityListener('nordic_mode', async (mode) => {
       await this.setMode(mode);
     });
+
+    // Homey sends 0..1; the controller takes 0x00..0xff.
+    this.registerCapabilityListener('dim', async (value) => {
+      if (!this.ip) throw new Error('Controller address unknown. Set the IP address in device settings.');
+      await this.homey.app.sendBrightness(this.ip, Math.round(value * 255));
+      // Homey keeps this value across restarts, so it is the level restored on startup.
+      await this.setCapabilityValue('dim', value);
+    });
+
+    // Speed: Homey sends 0..1; the controller takes 0x00 (slowest) to 0xff (fastest).
+    this.registerCapabilityListener('nordic_speed', async (value) => {
+      if (!this.ip) throw new Error('Controller address unknown. Set the IP address in device settings.');
+      await this.homey.app.sendSpeed(this.ip, Math.round(value * 255));
+      await this.setCapabilityValue('nordic_speed', value);
+    });
+
+    // The controller cannot report its brightness or speed, so new devices start at full brightness and maximum speed.
+    if (this.getCapabilityValue('dim') == null) await this.setCapabilityValue('dim', 1);
+    if (this.getCapabilityValue('nordic_speed') == null) await this.setCapabilityValue('nordic_speed', 1);
 
     await this.checkAvailability();
     this.checkTimer = this.homey.setInterval(() => this.checkAvailability(), 60 * 1000);
