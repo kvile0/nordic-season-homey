@@ -10,5 +10,8 @@
   },
   "1.0.3": {
     "en": "Changed app ID"
+  },
+  "1.0.4": {
+    "en": "Added dim and speed capabilities"
   }
 }
