@@ -13,5 +13,8 @@
   },
   "1.0.4": {
     "en": "Added dim and speed capabilities"
+  },
+  "1.0.5": {
+    "en": "Fixed description and images"
   }
 }
